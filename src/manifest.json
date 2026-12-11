@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Key Promoter Web",
+  "version": "1.0.0",
+  "description": "Web-app keyboard shortcut trainer: detect clicks in Gmail, GitHub, Linear, Notion, and custom sites and show tapering shortcut reminders.",
+  "permissions": ["storage"],
+  "optional_permissions": ["scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "action": {
+    "default_title": "Key Promoter Web",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://github.com/*",
+        "https://linear.app/*",
+        "https://www.notion.so/*",
+        "https://notion.so/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

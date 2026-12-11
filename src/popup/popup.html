@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key Promoter Web</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-key">K</span>
+          <div>
+            <h1>Key Promoter Web</h1>
+            <p class="subtitle">Shortcut trainer</p>
+          </div>
+        </div>
+        <label class="switch" title="Enable or pause shortcut reminders">
+          <input id="global-enabled" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="stats" aria-label="Progress statistics">
+        <div class="stat-card">
+          <span id="stat-learned" class="stat-value">0</span>
+          <span class="stat-label">Shortcuts learned</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-saved" class="stat-value">0</span>
+          <span class="stat-label">Clicks saved</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-reminders" class="stat-value">0</span>
+          <span class="stat-label">Reminders</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>Sites</h2>
+          <span id="active-rules-count" class="badge">0 rules</span>
+        </div>
+        <ul id="site-list" class="site-list"></ul>
+      </section>
+
+      <section class="section taper-row">
+        <div class="taper-info">
+          <label for="taper-threshold">Taper after</label>
+          <span class="hint">Reminders per shortcut before muting</span>
+        </div>
+        <div class="taper-control">
+          <input id="taper-threshold" type="number" min="1" max="10" value="3" />
+          <span class="unit">times</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button id="reset-btn" type="button" class="btn btn-ghost">Reset progress</button>
+        <button id="options-btn" type="button" class="btn btn-primary">Options &amp; Rules</button>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

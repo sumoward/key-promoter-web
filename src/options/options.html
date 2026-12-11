@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key Promoter Web — Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-key">K</span>
+          <div>
+            <h1>Key Promoter Web</h1>
+            <p class="subtitle">Web-app keyboard shortcut trainer · Manifest V3 · Local only</p>
+          </div>
+        </div>
+        <button id="reset-all-btn" type="button" class="btn btn-ghost">Reset all progress</button>
+      </header>
+
+      <section class="stats-grid" aria-label="Progress summary">
+        <div class="stat-card">
+          <span id="stat-learned" class="stat-value">0</span>
+          <span class="stat-label">Shortcuts learned</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-saved" class="stat-value">0</span>
+          <span class="stat-label">Clicks saved</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-reminders" class="stat-value">0</span>
+          <span class="stat-label">Reminders shown</span>
+        </div>
+        <div class="stat-card">
+          <span id="stat-tapered" class="stat-value">0</span>
+          <span class="stat-label">Tapered (quiet) clicks</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>General Settings</h2>
+        <div class="settings-grid">
+          <label class="field">
+            <span>Taper threshold (reminders per shortcut)</span>
+            <input id="setting-taper" type="number" min="1" max="10" value="3" />
+          </label>
+          <label class="field">
+            <span>Toast duration (ms)</span>
+            <input id="setting-duration" type="number" min="1000" max="15000" step="200" value="3600" />
+          </label>
+          <label class="field">
+            <span>Toast position</span>
+            <select id="setting-position">
+              <option value="bottom-right">Bottom right</option>
+              <option value="bottom-left">Bottom left</option>
+              <option value="top-right">Top right</option>
+              <option value="top-left">Top left</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Keycap OS style</span>
+            <select id="setting-platform">
+              <option value="auto">Auto-detect</option>
+              <option value="mac">macOS (⌘ ⌥ ⇧)</option>
+              <option value="win">Windows / Linux (Ctrl Alt Shift)</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Sites &amp; Learned Shortcuts</h2>
+          <span class="hint">Toggle sites or reset individual shortcuts</span>
+        </div>
+        <div id="sites-container" class="sites-container"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Custom Site Rules (JSON)</h2>
+            <p class="hint">
+              Add your own sites and CSS selectors. Use <code>Mod</code> for OS-aware Cmd/Ctrl and
+              arrays like <code>["G", "I"]</code> for key sequences.
+            </p>
+          </div>
+          <div class="editor-actions">
+            <button id="load-sample-btn" type="button" class="btn btn-ghost">Load example</button>
+            <button id="export-json-btn" type="button" class="btn btn-ghost">Copy JSON</button>
+          </div>
+        </div>
+        <textarea
+          id="custom-rules-editor"
+          class="json-editor"
+          rows="14"
+          spellcheck="false"
+          placeholder='[]'
+        ></textarea>
+        <div class="editor-footer">
+          <div id="editor-status" class="editor-status" role="status" aria-live="polite"></div>
+          <button id="save-rules-btn" type="button" class="btn btn-primary">Save custom rules</button>
+        </div>
+      </section>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>
