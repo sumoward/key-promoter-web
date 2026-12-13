@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Key Promoter Web",
   "version": "1.0.0",
-  "description": "Web-app keyboard shortcut trainer: detect clicks in Gmail, GitHub, Linear, Notion, and custom sites and show tapering shortcut reminders.",
+  "description": "Detect clicks in Gmail, GitHub, Linear, Notion, and custom sites and show tapering keyboard shortcut reminders.",
   "permissions": ["storage"],
   "optional_permissions": ["scripting"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],
