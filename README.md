@@ -1,6 +1,13 @@
 # Key Promoter Web
 
+[![CI](https://github.com/sumoward/key-promoter-web/actions/workflows/ci.yml/badge.svg)](https://github.com/sumoward/key-promoter-web/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4.svg)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/sumoward)
+
 A Manifest V3 Chrome extension that detects mouse clicks on UI buttons in keyboard-rich web apps (**Gmail**, **GitHub**, **Linear**, **Notion**, and custom sites) and shows a sleek, tapering toast with the native keyboard shortcut. Inspired by [Omarkey](https://github.com/0d4vid/omarkey) and Omarchy Key Promoter.
+
+![Key Promoter Web Popup](store/assets/01-popup.png)
 
 ## Features
 
@@ -50,3 +57,11 @@ Open the extension's **Options & Rules** page to add custom sites:
 - `keys`: Array of sequential chords (`["G", "I"]` renders `G then I`). Use `Mod` for OS-aware `⌘` / `Ctrl`.
 - `textMatch` *(optional)*: Case-insensitive substring or `/regex/i` matched against `aria-label`, `title`, `data-tooltip`, or text content.
 - `urlPattern` *(optional)*: Regex matched against `location.pathname + location.search`.
+
+## Chrome Web Store Packaging
+
+```bash
+npm run package:store
+```
+
+Outputs a validated Chrome Web Store ZIP under `release/`. Store listing copy, privacy answers, and 1280×800 screenshots live in [`store/`](store/). See [`PRIVACY.md`](PRIVACY.md) and [`LICENSE`](LICENSE).
